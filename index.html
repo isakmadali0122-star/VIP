@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog VIP Drachin</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --tg-theme-bg-color: #1a1a1a;
+            --tg-theme-text-color: #ffffff;
+            --tg-theme-button-color: #0088cc;
+            --accent-gold: #ffd700;
+        }
+
+        body {
+            background-color: var(--tg-theme-bg-color);
+            color: var(--tg-theme-text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .header {
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
+            margin-bottom: 20px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .line {
+            color: #444;
+            margin: 10px 0;
+        }
+
+        /* Grid System 2 Kolom */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding-bottom: 30px;
+        }
+
+        .card {
+            background: #252525;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .card:active {
+            transform: scale(0.95);
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .card-price {
+            color: var(--accent-gold);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .btn-buy {
+            background-color: var(--tg-theme-button-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .footer-note {
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>✨ VIP DRACHIN ✨</h2>
+        <div class="line">━━━━━━━━━━━━━━━━━━━━</div>
+        <p>Pilih paket langganan untuk akses tanpa batas</p>
+    </div>
+
+    <div class="grid-container">
+        <div class="card">
+            <div class="card-icon">⚡</div>
+            <div class="card-title">VIP 1 Hari</div>
+            <div class="card-price">Rp 3.000</div>
+            <button class="btn-buy" onclick="pilihPaket('pay_3k')">PILIH</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔥</div>
+            <div class="card-title">VIP 3 Hari</div>
+            <div class="card-price">Rp 7.000</div>
+            <button class="btn-buy" onclick="pilihPaket('pay_7k')">PILIH</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌟</div>
+            <div class="card-title">1 Minggu</div>
+            <div class="card-price">Rp 15.000</div>
+            <button class="btn-buy" onclick="pilihPaket('pay_15k')">PILIH</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💎</div>
+            <div class="card-title">2 Minggu</div>
+            <div class="card-price">Rp 30.000</div>
+            <button class="btn-buy" onclick="pilihPaket('pay_30k')">PILIH</button>
+        </div>
+
+        <div class="card" style="grid-column: span 2;">
+            <div class="card-icon">👑</div>
+            <div class="card-title">VIP 1 BULAN (HEMAT)</div>
+            <div class="card-price">Rp 45.000</div>
+            <button class="btn-buy" onclick="pilihPaket('pay_45k')">BELI PAKET HEMAT</button>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        Klik paket untuk melanjutkan ke pembayaran otomatis.<br>
+        Layanan aktif segera setelah pembayaran sukses.
+    </div>
+
+    <script>
+        // Inisialisasi Telegram Web App
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Agar aplikasi terbuka penuh layar
+
+        // Mengatur warna header bot agar sesuai tema
+        tg.setHeaderColor('#1a1a1a');
+
+        function pilihPaket(callbackData) {
+            // Mengirim data paket kembali ke bot Python
+            tg.sendData(callbackData);
+            
+            // Memberikan feedback haptic (getaran) jika didukung HP user
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('medium');
+            }
+            
+            // Menutup Mini App setelah pemilihan
+            tg.close();
+        }
+    </script>
+</body>
+</html>
